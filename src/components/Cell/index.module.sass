@@ -5,38 +5,79 @@
 	background-position: center
 	background-repeat: no-repeat
 	background-size: contain
-	padding: 5px
+	padding: 0.25rem
 	border-radius: var(--cellBorderRadius)
-	@include unOccupiedCell
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+	position: relative
+	overflow: hidden
+
+	&::before
+		content: ''
+		position: absolute
+		top: 0
+		left: 0
+		right: 0
+		bottom: 0
+		background: var(--cardGradient)
+		opacity: 0
+		transition: opacity 0.3s ease
+		z-index: -1
+
+	&:hover
+		transform: scale(1.05)
+		box-shadow: var(--shadowMd)
+
+		&::before
+			opacity: 0.1
+
 	&:active
-		@include occupiedCell
+		transform: scale(0.95)
 
 	@media (max-width: 768px)
-		padding: 3px
+		padding: 0.2rem
 
 	@media (max-width: 480px)
-		padding: 2px
+		padding: 0.15rem
 
 .tic, .tac
 	animation-name: displayingMove
-	animation-duration: .33s
+	animation-duration: 0.4s
+	animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1)
 
 .tic
 	@include ticCell
+	background-color: var(--ticHoverlayColor)
 
 .tac
 	@include tacCell
+	background-color: var(--tacHoverlayColor)
 
 .ticWinner
 	background-color: var(--ticWinnerHoverlayColor)
+	animation: pulse 1s infinite
+	box-shadow: 0 0 20px rgba(239, 68, 68, 0.5)
+
 .tacWinner
 	background-color: var(--tacWinnerHoverlayColor)
+	animation: pulse 1s infinite
+	box-shadow: 0 0 20px rgba(59, 130, 246, 0.5)
 
 .occupied
 	@include occupiedCell
 
 @keyframes displayingMove
 	0%
-		filter: brightness(.75)
+		opacity: 0
+		transform: scale(0.8)
+	50%
+		opacity: 0.8
+		transform: scale(1.1)
 	100%
-		filter: brightness(1)
+		opacity: 1
+		transform: scale(1)
+
+@keyframes pulse
+	0%, 100%
+		transform: scale(1)
+	50%
+		transform: scale(1.05)

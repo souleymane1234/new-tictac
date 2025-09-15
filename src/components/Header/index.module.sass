@@ -4,26 +4,77 @@
 	position: relative
 	display: flex
 	justify-content: center
-	height: var(--cellSize)
+	align-items: center
+	height: auto
 	text-transform: uppercase
+
 .gameButtons
 	position: absolute
-	top: 0
+	top: 50%
 	right: 0
+	transform: translateY(-50%)
 	display: flex
+	gap: 0.75rem
+	align-items: center
+
 	& > div + div
-		margin-left: calc(var(--cellGap) * 2)
+		margin-left: 0
+
 	& img
-		width: var(--cellSize)
+		width: 2rem
+		height: 2rem
+		filter: brightness(0) invert(1)
 
 .headerElement
 	@include headerElement
-	@include unOccupiedCell
+	background: var(--secondaryBackground)
+	border: 1px solid var(--borderColor)
+	border-radius: 0.75rem
+	width: 3rem
+	height: 3rem
+	display: flex
+	align-items: center
+	justify-content: center
+	cursor: pointer
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+	box-shadow: var(--shadowSm)
+	position: relative
+	overflow: hidden
+
+	&::before
+		content: ''
+		position: absolute
+		top: 0
+		left: 0
+		right: 0
+		bottom: 0
+		background: var(--cardGradient)
+		opacity: 0
+		transition: opacity 0.3s ease
+		z-index: -1
+
+	&:hover
+		background: var(--cardBackground)
+		transform: translateY(-2px)
+		box-shadow: var(--shadowMd)
+		border-color: var(--accentColor)
+
+		&::before
+			opacity: 0.1
+
 	&:active
-		@include occupiedCell
+		transform: translateY(0)
+		box-shadow: var(--shadowSm)
 
 .occupied
-	@include occupiedCell
+	background: var(--primaryGradient)
+	border-color: var(--accentColor)
+	color: white
+	box-shadow: var(--shadowLg)
+	transform: translateY(-2px)
+
+	&::before
+		opacity: 0.2
 
 .unOccupied
 	@include unOccupiedCell

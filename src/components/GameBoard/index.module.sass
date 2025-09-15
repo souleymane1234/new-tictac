@@ -2,15 +2,37 @@
 
 .gameBoard
 	width: 100%
-	height: calc(100vh - var(--cellSize))
+	height: calc(100vh - 8rem)
 	display: grid
 	grid-template: repeat(var(--boardSize), var(--cellSize)) / repeat(var(--boardSize), var(--cellSize))
 	grid-gap: var(--cellGap)
 	justify-content: center
 	align-content: center
+	padding: 1rem
+	background: var(--cardBackground)
+	border-radius: 1rem
+	border: 1px solid var(--borderColor)
+	box-shadow: var(--shadowLg)
+	position: relative
+	overflow: hidden
+
+	&::before
+		content: ''
+		position: absolute
+		top: 0
+		left: 0
+		right: 0
+		bottom: 0
+		background: var(--cardGradient)
+		opacity: 0.05
+		z-index: -1
 
 	@media (max-width: 768px)
-		height: calc(100vh - 3rem)
+		height: calc(100vh - 6rem)
+		padding: 0.75rem
+		border-radius: 0.75rem
 
 	@media (max-width: 480px)
-		height: calc(100vh - 2rem)
+		height: calc(100vh - 5rem)
+		padding: 0.5rem
+		border-radius: 0.5rem

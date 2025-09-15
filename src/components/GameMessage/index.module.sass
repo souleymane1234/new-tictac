@@ -1,7 +1,16 @@
 @import '@styles/mixins'
 
 .gameMessage
-	font-size: var(--cellSize)
+	font-size: 1.5rem
 	text-align: center
-	line-height: 1
+	line-height: 1.2
 	width: 100%
+	color: var(--textPrimary)
+	font-weight: 700
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3)
+
+	@media (max-width: 768px)
+		font-size: 1.25rem
+
+	@media (max-width: 480px)
+		font-size: 1.1rem

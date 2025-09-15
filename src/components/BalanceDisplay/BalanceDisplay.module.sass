@@ -1,70 +1,97 @@
 .balanceContainer
   position: fixed
-  top: 20px
-  left: 20px
-  background: rgba(0, 0, 0, 0.8)
-  border-radius: 10px
-  padding: 15px
-  color: white
+  top: 1.5rem
+  left: 1.5rem
+  background: var(--cardBackground)
+  backdrop-filter: blur(12px)
+  border-radius: 1rem
+  padding: 1.25rem
+  color: var(--textPrimary)
   font-family: 'Arial', sans-serif
   z-index: 1000
-  backdrop-filter: blur(10px)
-  border: 1px solid rgba(255, 255, 255, 0.1)
+  border: 1px solid var(--borderColor)
+  box-shadow: var(--shadowLg)
+  position: relative
+  overflow: hidden
+
+  &::before
+    content: ''
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    background: var(--cardGradient)
+    opacity: 0.1
+    z-index: -1
 
   @media (max-width: 768px)
-    top: 10px
-    left: 10px
-    padding: 10px
-    border-radius: 8px
+    top: 1rem
+    left: 1rem
+    padding: 1rem
+    border-radius: 0.75rem
 
   @media (max-width: 480px)
-    top: 5px
-    left: 5px
-    padding: 8px
-    border-radius: 6px
+    top: 0.75rem
+    left: 0.75rem
+    padding: 0.875rem
+    border-radius: 0.5rem
 
 .balanceDisplay
   display: flex
   flex-direction: column
-  gap: 5px
-  margin-bottom: 10px
+  gap: 0.5rem
+  margin-bottom: 1rem
 
 .balanceLabel
-  font-size: 12px
-  opacity: 0.7
+  font-size: 0.75rem
+  opacity: 0.8
   text-transform: uppercase
   letter-spacing: 1px
+  color: var(--textSecondary)
+  font-weight: 600
 
 .balanceAmount
-  font-size: 18px
-  font-weight: bold
-  color: #4ade80
+  font-size: 1.5rem
+  font-weight: 800
+  color: var(--successColor)
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3)
 
   @media (max-width: 768px)
-    font-size: 16px
+    font-size: 1.25rem
 
   @media (max-width: 480px)
-    font-size: 14px
+    font-size: 1.1rem
 
 .connectionStatus
   display: flex
   align-items: center
-  gap: 8px
-  font-size: 12px
+  gap: 0.5rem
+  font-size: 0.75rem
+  color: var(--textSecondary)
 
 .statusDot
-  width: 8px
-  height: 8px
+  width: 0.5rem
+  height: 0.5rem
   border-radius: 50%
   display: inline-block
 
 .statusDot.connected
-  background: #4ade80
-  box-shadow: 0 0 10px rgba(74, 222, 128, 0.5)
+  background: var(--successColor)
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.5)
+  animation: pulse 2s infinite
 
 .statusDot.disconnected
-  background: #ef4444
+  background: var(--dangerColor)
   box-shadow: 0 0 10px rgba(239, 68, 68, 0.5)
+  animation: pulse 1s infinite
 
 .statusText
-  opacity: 0.8
+  opacity: 0.9
+  font-weight: 600
+
+@keyframes pulse
+  0%, 100%
+    opacity: 1
+  50%
+    opacity: 0.5
